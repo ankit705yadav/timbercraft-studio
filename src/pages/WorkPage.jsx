@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PROJECTS } from '../data/studioData';
+import { GALLERY_PHOTOS, PROJECTS } from '../data/studioData';
 
 const FILTERS = [
   { id: 'all', label: 'All Works' },
@@ -11,6 +11,7 @@ const FILTERS = [
 
 export default function WorkPage({ onSelectProject, onNavigate }) {
   const [activeFilter, setActiveFilter] = useState('all');
+  const [lightboxPhoto, setLightboxPhoto] = useState(null);
 
   const visibleProjects =
     activeFilter === 'all'
@@ -123,6 +124,50 @@ export default function WorkPage({ onSelectProject, onNavigate }) {
             </div>
           </article>
         ))}
+      </section>
+
+      {/* Completed Site Photography Archive */}
+      <section className="px-4 md:px-6 pb-10">
+        <div className="flex items-end justify-between mb-4">
+          <div>
+            <span className="font-label-sm uppercase tracking-widest text-secondary font-semibold block">
+              Site Photography
+            </span>
+            <h2 className="font-headline-sm text-on-surface">
+              Completed Installations Gallery
+            </h2>
+          </div>
+          <span className="font-label-sm text-outline uppercase">
+            {GALLERY_PHOTOS.length} Real Sites
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          {GALLERY_PHOTOS.map((photo) => (
+            <button
+              key={photo.src}
+              type="button"
+              onClick={() => setLightboxPhoto(photo)}
+              className="group relative aspect-[4/3] rounded-lg overflow-hidden bg-surface-container shadow-sm border border-outline-variant/20 text-left cursor-pointer"
+            >
+              <img
+                src={photo.src}
+                alt={photo.title}
+                loading="lazy"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-transparent to-transparent opacity-85" />
+              <div className="absolute bottom-2 left-2.5 right-2.5 text-surface">
+                <span className="font-label-sm text-[9px] uppercase tracking-wider text-primary-fixed block">
+                  {photo.tag}
+                </span>
+                <span className="font-body-sm text-[12px] font-medium leading-tight line-clamp-1">
+                  {photo.title}
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
       </section>
 
       {/* Workshop Benchmarks */}
@@ -258,6 +303,57 @@ export default function WorkPage({ onSelectProject, onNavigate }) {
           </div>
         </div>
       </section>
+
+      {/* Lightbox Modal for Gallery */}
+      {lightboxPhoto && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightboxPhoto(null)}
+          className="fixed inset-0 z-50 bg-on-surface/85 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-surface rounded-xl overflow-hidden max-w-3xl w-full shadow-2xl border border-outline-variant/30"
+          >
+            <div className="relative bg-on-surface max-h-[75vh] flex items-center justify-center">
+              <img
+                src={lightboxPhoto.src}
+                alt={lightboxPhoto.title}
+                className="max-h-[75vh] w-auto object-contain"
+              />
+              <button
+                type="button"
+                onClick={() => setLightboxPhoto(null)}
+                aria-label="Close photo preview"
+                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 text-on-surface flex items-center justify-center shadow hover:bg-surface cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
+            <div className="p-4 flex items-center justify-between bg-surface-container-low">
+              <div>
+                <span className="font-label-sm uppercase tracking-wider text-secondary block">
+                  {lightboxPhoto.tag}
+                </span>
+                <h3 className="font-headline-sm text-base text-on-surface font-semibold">
+                  {lightboxPhoto.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setLightboxPhoto(null);
+                  onNavigate('consult');
+                }}
+                className="px-4 py-2 rounded bg-primary text-on-primary font-label-md uppercase tracking-wider text-xs font-semibold hover:bg-primary-container transition-colors cursor-pointer"
+              >
+                Request Similar Build
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

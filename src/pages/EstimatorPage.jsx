@@ -262,8 +262,8 @@ export default function EstimatorPage({ initialScope = 'full', onConsultWithEsti
 
             <div className="w-full my-3 rounded-lg overflow-hidden relative shadow-sm aspect-[16/8] bg-surface-container">
               <img
-                src="images/estimator-ambience.jpg"
-                alt="Curated interior woodwork ambience"
+                src={scope.image}
+                alt={scope.status}
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent" />

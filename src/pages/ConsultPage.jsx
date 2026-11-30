@@ -99,8 +99,8 @@ export default function ConsultPage({ prefillContext }) {
         <div className="mt-4 bg-surface-container-low rounded-lg p-3 flex items-center gap-4 shadow-sm max-w-2xl border border-outline-variant/20">
           <div className="relative w-16 h-16 rounded-md overflow-hidden shrink-0 bg-surface-container">
             <img
-              src="images/anup-avatar.jpg"
-              alt="Master Carpenter Anup Sharma"
+              src="images/gallery/teak-arch-living-room.jpg"
+              alt="TimberCraft Studio executed living room millwork"
               className="w-full h-full object-cover"
             />
           </div>
@@ -473,8 +473,8 @@ export default function ConsultPage({ prefillContext }) {
           <div className="bg-surface-container-low rounded-lg overflow-hidden flex flex-col shadow-sm border border-outline-variant/20">
             <div className="w-full h-44 bg-surface-container relative">
               <img
-                src="images/teak-dining-jali.png"
-                alt="Handcrafted Sheesham & Teak Dining with Jali Partition"
+                src="images/gallery/crockery-arch-kitchen.jpg"
+                alt="Completed crockery showcase and modular kitchen woodwork"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-2 left-2 bg-on-surface/80 text-surface px-2 py-0.5 rounded backdrop-blur-sm">

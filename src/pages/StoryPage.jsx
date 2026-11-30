@@ -63,8 +63,8 @@ export default function StoryPage() {
       <section className="px-4 md:px-6 py-8 bg-surface-container-low rounded-none md:rounded-xl md:mx-6 flex flex-col md:flex-row gap-6 items-center">
         <div className="relative w-full md:w-1/2 aspect-[4/3] md:aspect-square rounded-xl overflow-hidden shadow-md">
           <img
-            src="images/anup-sharma-workshop.png"
-            alt="Master carpenter Anup Sharma hand-planing walnut in sunlit workshop"
+            src="images/gallery/led-timber-staircase.jpg"
+            alt="Solid timber staircase and architectural millwork by TimberCraft Studio"
             className="w-full h-full object-cover"
           />
           <div className="absolute bottom-3 left-3 right-3 bg-surface/90 backdrop-blur-md p-3 rounded-lg flex items-center justify-between shadow-sm">
@@ -93,6 +93,23 @@ export default function StoryPage() {
           <p className="text-on-surface-variant font-body-sm leading-relaxed">
             Every plank is acclimated to regional monsoon humidity cycles before a single chisel touches the grain, ensuring heirloom durability across generations.
           </p>
+          <div className="grid grid-cols-3 gap-2.5 pt-2">
+            <img
+              src="images/gallery/wardrobe-internal-drawers.jpg"
+              alt="Internal wardrobe joinery"
+              className="aspect-[4/3] w-full rounded-lg object-cover shadow-sm"
+            />
+            <img
+              src="images/gallery/cream-l-kitchen-install.jpg"
+              alt="Modular kitchen installation"
+              className="aspect-[4/3] w-full rounded-lg object-cover shadow-sm"
+            />
+            <img
+              src="images/gallery/fluted-bedroom-ceiling.jpg"
+              alt="Fluted bedroom wall and ceiling joinery"
+              className="aspect-[4/3] w-full rounded-lg object-cover shadow-sm"
+            />
+          </div>
         </div>
       </section>
 
